@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Chat UI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-container {
+            width: 95%;
+            max-width: 1000px;
+            height: 90vh;
+            background: white;
+            display: flex;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 350px;
+            border-right: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .user-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .user-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .user-item:hover {
+            background-color: #f3f4f6;
+        }
+
+        .user-item.active {
+            background-color: #ebf5ff;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            background-color: #ddd;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+
+        .user-info h4 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .user-info p {
+            font-size: 13px;
+            color: #65676b;
+        }
+
+        .main-chat {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+        }
+
+        .chat-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .message-area {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background-color: #ffffff;
+        }
+
+        .bubble {
+            max-width: 60%;
+            padding: 10px 16px;
+            border-radius: 18px;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .incoming {
+            align-self: flex-start;
+            background-color: #f0f2f5;
+            color: #050505;
+        }
+
+        .outgoing {
+            align-self: flex-end;
+            background-color: #0084ff;
+            color: white;
+        }
+
+        .input-area {
+            padding: 20px;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            background-color: #f0f2f5;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .send-btn {
+            background: none;
+            border: none;
+            color: #0084ff;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        @media (max-width: 700px) {
+            .sidebar { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+
+
+<div class="chat-container">
+    <div class="sidebar">
+        <div class="sidebar-header">Chats</div>
+        <div class="user-list">
+            <div class="user-item active">
+                <!-- <div class="avatar" style="background-color: #4f46e5;"></div> -->
+                <div class="user-info">
+                    <h4>Mukesh</h4>
+                    <p>Active now</p>
+                </div>
+            </div>
+            <div class="user-item">
+                <!-- <div class="avatar" style="background-color: #10b981;"></div> -->
+                <div class="user-info">
+                    <h4>Akash</h4>
+                    <p>Sent a photo</p>
+                </div>
+            </div>
+            <div class="user-item">
+                <!-- <div class="avatar" style="background-color: #f59e0b;"></div> -->
+                <div class="user-info">
+                    <h4>Vikash</h4>
+                    <p>Meeting at 5?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-chat">
+        <div class="chat-header">
+            Mukesh
+        </div>
+        
+        <div class="message-area">
+            <div class="bubble incoming">Hey! How is the project going?</div>
+            <div class="bubble outgoing">It's going great, almost finished with the UI.</div>
+            <div class="bubble incoming">Awesome. Let me know when you're ready to test it.</div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" placeholder="Aa">
+            <button class="send-btn">Send</button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
